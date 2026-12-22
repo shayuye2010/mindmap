@@ -1,0 +1,25 @@
+services:
+  mindmap:
+    build: .
+    restart: unless-stopped
+    user: '${MINDMAP_UID:-1000}:${MINDMAP_GID:-1000}'
+    ports:
+      - '${MINDMAP_BIND_IP:-0.0.0.0}:${MINDMAP_PUBLIC_PORT:-4317}:4317'
+    environment:
+      MINDMAP_HOST: 0.0.0.0
+      MINDMAP_PORT: '4317'
+      MINDMAP_ORIGIN: '${MINDMAP_ORIGIN:?Set the URL used by team members}'
+      MINDMAP_DATA_DIR: /data
+      MINDMAP_ACCOUNTS_FILE: /config/accounts.json
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./accounts.json
+        target: /config/accounts.json
+        read_only: true
+        bind:
+          create_host_path: false

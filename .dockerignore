@@ -1,0 +1,5 @@
+.git
+.env
+accounts.json
+data
+node_modules
